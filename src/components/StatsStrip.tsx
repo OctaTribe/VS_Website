@@ -18,7 +18,7 @@ export function StatsStrip() {
   return (
     <section
       aria-label="Key campaign statistics"
-      className="relative z-20 -mt-6 px-4 sm:-mt-10 sm:px-6 lg:-mt-14 lg:px-8"
+      className="relative z-20 -mt-3 px-4 sm:-mt-8 sm:px-6 lg:-mt-14 lg:px-8"
     >
       <div className="mx-auto max-w-6xl overflow-hidden rounded-2xl border border-[#BAE6FD] bg-white shadow-lg shadow-[#003B5C]/10">
         <div className="grid grid-cols-2 divide-y divide-[#BAE6FD]/80 sm:grid-cols-3 lg:grid-cols-5 lg:divide-x lg:divide-y-0">

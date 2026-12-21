@@ -57,7 +57,7 @@ export function ComebackHero() {
   return (
     <section
       id="home"
-      className="relative overflow-hidden border-b border-[#BAE6FD] bg-white pb-12 pt-4 sm:pb-16 sm:pt-8 lg:pb-24 lg:pt-16"
+      className="relative overflow-hidden border-b border-[#BAE6FD] bg-white px-4 pb-8 pt-4 sm:px-6 sm:pb-14 sm:pt-8 lg:px-8 lg:py-16 lg:pb-24"
     >
       {/* Subtle sky-blue ambient gradient accent in background */}
       <div
@@ -65,29 +65,82 @@ export function ComebackHero() {
         className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[#E6F7FE]/80 blur-3xl"
       />
 
-      <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-4 px-4 sm:gap-6 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
-        {/* Text & CTA Column (Second on mobile, First on desktop) */}
-        <div className="order-2 animate-fade-up lg:order-1 lg:col-span-6 xl:col-span-7">
-          {/* Bold Two-Tone Civic Blue Headline scaled to fill the hero column cleanly */}
-          <h1 className="text-[2.75rem] font-extrabold uppercase leading-[1.08] tracking-tight sm:text-[4.5rem] lg:text-[6.25rem] xl:text-[7.25rem]">
+      <div className="relative mx-auto grid max-w-7xl grid-cols-12 items-center gap-3 sm:gap-5 lg:gap-x-12 lg:gap-y-0">
+        {/* Left Top Block (Mobile col-span-7 beside photo; Desktop left top) */}
+        <div className="col-span-7 animate-fade-up lg:col-span-6 lg:col-start-1 lg:row-start-1 lg:self-end">
+          <h1 className="text-[2.15rem] font-extrabold uppercase leading-[1.08] tracking-tight sm:text-[3.5rem] lg:text-[5.5rem] xl:text-[6.5rem]">
             <span className="block text-[#003B5C]">{t.hero.headlineTop}</span>
-            <span className="block bg-gradient-to-r from-[#008DD2] to-[#00AEEF] bg-clip-text pb-1.5 text-transparent">
+            <span className="block bg-gradient-to-r from-[#008DD2] to-[#00AEEF] bg-clip-text pb-1 text-transparent">
               {t.hero.headlineAccent}
             </span>
           </h1>
 
-          {/* Sub-headline */}
-          <p className="mt-3 text-base font-bold leading-snug text-[#003B5C] sm:mt-4 sm:text-xl lg:mt-6 lg:text-2xl">
+          <p className="mt-2 text-sm font-bold leading-snug text-[#003B5C] sm:mt-4 sm:text-xl lg:mt-5 lg:text-2xl">
             {t.hero.subheadline}
           </p>
+        </div>
 
-          {/* Grounded Supporting Paragraph */}
-          <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-[#334155] sm:mt-3 sm:text-base lg:mt-4 lg:text-lg">
+        {/* Right Portrait Column (Mobile col-span-5 beside name; Desktop right col spanning both rows) */}
+        <div className="col-span-5 animate-fade-up lg:col-span-6 lg:col-start-7 lg:row-span-2 lg:row-start-1">
+          <div className="relative mx-auto w-full max-w-md lg:max-w-lg">
+            {/* Soft blue Ghantaghar Clock Tower line-art sketch blended behind portrait */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-6 -top-8 hidden h-[108%] w-[92%] select-none opacity-85 sm:block"
+            >
+              <GhantagharSketchBackdrop />
+            </div>
+
+            {/* Subtle sky border offset frame */}
+            <div
+              aria-hidden="true"
+              className="absolute -bottom-3 -left-3 hidden h-full w-full rounded-2xl border-2 border-[#BAE6FD] sm:block"
+            />
+
+            {/* Compact Rounded Portrait Frame */}
+            <div className="relative overflow-hidden rounded-xl border border-[#BAE6FD] bg-white shadow-md lg:rounded-2xl lg:shadow-xl lg:shadow-[#003B5C]/10">
+              <div className="relative aspect-[3/4] w-full overflow-hidden bg-white sm:aspect-[4/5] lg:h-[500px] lg:aspect-auto">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 opacity-30 sm:hidden"
+                >
+                  <GhantagharSketchBackdrop />
+                </div>
+
+                <Image
+                  src="/images/vijay-sarawagi-portrait.jpg"
+                  alt={t.hero.portraitCaption}
+                  fill
+                  priority
+                  sizes="(max-width: 640px) 40vw, (max-width: 1024px) 42vw, 46vw"
+                  className="relative z-10 object-cover object-top"
+                />
+              </div>
+
+              {/* Caption Card in Two-Tone Civic Blue */}
+              <div className="relative z-20 border-t-2 border-[#008DD2] bg-white/95 px-2.5 py-2 backdrop-blur-md sm:px-4 sm:py-3">
+                <p className="truncate text-[11px] font-extrabold uppercase tracking-[0.04em] text-[#003B5C] sm:text-sm">
+                  {t.hero.captionName}
+                </p>
+                <div className="mt-0.5 flex items-center gap-1.5 sm:mt-1 sm:gap-2">
+                  <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#00AEEF] sm:h-2 sm:w-2" />
+                  <p className="line-clamp-2 text-[10px] font-semibold leading-snug text-[#334155] sm:text-xs">
+                    {t.hero.captionRole}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Intro, CTAs & Verification Ticks (Full-width below side-by-side header on mobile; Left bottom on desktop) */}
+        <div className="col-span-12 animate-fade-up lg:col-span-6 lg:col-start-1 lg:row-start-2 lg:self-start">
+          <p className="mt-1 max-w-2xl text-sm leading-relaxed text-[#334155] sm:mt-2 sm:text-base lg:mt-4 lg:text-lg">
             {t.hero.subline}
           </p>
 
           {/* Dual Campaign CTAs */}
-          <div className="mt-4 flex flex-col gap-2.5 sm:mt-6 sm:flex-row sm:items-center sm:gap-3 lg:mt-7">
+          <div className="mt-4 flex flex-col gap-2.5 sm:mt-5 sm:flex-row sm:items-center sm:gap-3 lg:mt-6">
             <a
               href="#ward-explorer"
               className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-[#008DD2] px-6 py-3 text-sm font-bold leading-relaxed text-white shadow-md shadow-[#008DD2]/25 transition-colors hover:bg-[#0073AB] sm:text-base"
@@ -105,7 +158,7 @@ export function ComebackHero() {
           </div>
 
           {/* 3 Compact Verification Ticks */}
-          <ul className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-[#BAE6FD]/70 pt-3.5 text-xs font-bold leading-relaxed text-[#003B5C] sm:mt-6 sm:gap-x-5 sm:pt-4 lg:mt-7 lg:pt-5 sm:text-sm">
+          <ul className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-[#BAE6FD]/70 pt-3.5 text-xs font-bold leading-relaxed text-[#003B5C] sm:mt-5 sm:gap-x-5 sm:pt-4 lg:mt-6 lg:pt-5 sm:text-sm">
             {t.hero.ticks.map((tick) => (
               <li key={tick} className="inline-flex items-center gap-1.5">
                 <CheckCircle2 className="h-4 w-4 shrink-0 text-[#008DD2]" />
@@ -113,59 +166,6 @@ export function ComebackHero() {
               </li>
             ))}
           </ul>
-        </div>
-
-        {/* Portrait Column (First on mobile, Second on desktop) */}
-        <div className="order-1 animate-fade-up lg:order-2 lg:col-span-6 xl:col-span-5">
-          <div className="relative mx-auto max-w-md lg:max-w-none">
-            {/* Soft blue Ghantaghar Clock Tower line-art sketch blended behind portrait */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -right-6 -top-8 hidden h-[108%] w-[92%] select-none opacity-85 sm:block"
-            >
-              <GhantagharSketchBackdrop />
-            </div>
-
-            {/* Subtle sky border offset frame */}
-            <div
-              aria-hidden="true"
-              className="absolute -bottom-3 -left-3 hidden h-full w-full rounded-2xl border-2 border-[#BAE6FD] sm:block"
-            />
-
-            {/* Portrait Card */}
-            <div className="relative overflow-hidden rounded-2xl border border-[#BAE6FD] bg-white shadow-xl shadow-[#003B5C]/10">
-              <div className="relative h-[300px] w-full overflow-hidden rounded-t-2xl bg-white sm:h-[360px] lg:h-[520px]">
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 opacity-35 sm:hidden"
-                >
-                  <GhantagharSketchBackdrop />
-                </div>
-
-                <Image
-                  src="/images/vijay-sarawagi-portrait.jpg"
-                  alt={t.hero.portraitCaption}
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 92vw, 42vw"
-                  className="relative z-10 object-cover object-top"
-                />
-              </div>
-
-              {/* Bottom Caption Card in Two-Tone Civic Blue (#008DD2 / #00AEEF) */}
-              <div className="relative z-20 border-t-2 border-[#008DD2] bg-white/95 px-4 py-2.5 backdrop-blur-md sm:py-3.5">
-                <p className="text-xs font-extrabold uppercase tracking-[0.06em] text-[#003B5C] sm:text-sm">
-                  {t.hero.captionName}
-                </p>
-                <div className="mt-1 flex items-center gap-2">
-                  <span className="h-2 w-2 shrink-0 rounded-full bg-[#00AEEF]" />
-                  <p className="text-[11px] font-semibold leading-relaxed text-[#334155] sm:text-xs">
-                    {t.hero.captionRole}
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
     </section>
