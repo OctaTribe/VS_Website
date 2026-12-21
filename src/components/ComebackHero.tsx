@@ -57,7 +57,7 @@ export function ComebackHero() {
   return (
     <section
       id="home"
-      className="relative overflow-hidden border-b border-[#BAE6FD] bg-white pb-16 pt-10 sm:pb-24 sm:pt-14 lg:pb-28 lg:pt-16"
+      className="relative overflow-hidden border-b border-[#BAE6FD] bg-white pb-12 pt-4 sm:pb-16 sm:pt-8 lg:pb-24 lg:pt-16"
     >
       {/* Subtle sky-blue ambient gradient accent in background */}
       <div
@@ -65,11 +65,11 @@ export function ComebackHero() {
         className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[#E6F7FE]/80 blur-3xl"
       />
 
-      <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
-        {/* Left Copy Column */}
-        <div className="animate-fade-up lg:col-span-6 xl:col-span-7">
+      <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-4 px-4 sm:gap-6 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
+        {/* Text & CTA Column (Second on mobile, First on desktop) */}
+        <div className="order-2 animate-fade-up lg:order-1 lg:col-span-6 xl:col-span-7">
           {/* Bold Two-Tone Civic Blue Headline scaled to fill the hero column cleanly */}
-          <h1 className="text-[3.5rem] font-extrabold uppercase leading-[1.08] tracking-tight sm:text-[5.25rem] lg:text-[6.25rem] xl:text-[7.25rem]">
+          <h1 className="text-[2.75rem] font-extrabold uppercase leading-[1.08] tracking-tight sm:text-[4.5rem] lg:text-[6.25rem] xl:text-[7.25rem]">
             <span className="block text-[#003B5C]">{t.hero.headlineTop}</span>
             <span className="block bg-gradient-to-r from-[#008DD2] to-[#00AEEF] bg-clip-text pb-1.5 text-transparent">
               {t.hero.headlineAccent}
@@ -77,20 +77,20 @@ export function ComebackHero() {
           </h1>
 
           {/* Sub-headline */}
-          <p className="mt-6 text-lg font-bold leading-snug text-[#003B5C] sm:text-2xl">
+          <p className="mt-3 text-base font-bold leading-snug text-[#003B5C] sm:mt-4 sm:text-xl lg:mt-6 lg:text-2xl">
             {t.hero.subheadline}
           </p>
 
           {/* Grounded Supporting Paragraph */}
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#334155] sm:text-lg">
+          <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-[#334155] sm:mt-3 sm:text-base lg:mt-4 lg:text-lg">
             {t.hero.subline}
           </p>
 
           {/* Dual Campaign CTAs */}
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div className="mt-4 flex flex-col gap-2.5 sm:mt-6 sm:flex-row sm:items-center sm:gap-3 lg:mt-7">
             <a
               href="#ward-explorer"
-              className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-xl bg-[#008DD2] px-6 py-3 text-sm font-bold leading-relaxed text-white shadow-md shadow-[#008DD2]/25 transition-colors hover:bg-[#0073AB] sm:text-base"
+              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-[#008DD2] px-6 py-3 text-sm font-bold leading-relaxed text-white shadow-md shadow-[#008DD2]/25 transition-colors hover:bg-[#0073AB] sm:text-base"
             >
               <span>{t.hero.primaryCta}</span>
               <ArrowRight className="h-4 w-4 shrink-0" />
@@ -98,14 +98,14 @@ export function ComebackHero() {
 
             <a
               href="#report-card"
-              className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-xl border-2 border-[#008DD2] bg-white px-6 py-3 text-sm font-bold leading-relaxed text-[#003B5C] transition-colors hover:bg-[#E6F7FE] sm:text-base"
+              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border-2 border-[#008DD2] bg-white px-6 py-3 text-sm font-bold leading-relaxed text-[#003B5C] transition-colors hover:bg-[#E6F7FE] sm:text-base"
             >
               <span>{t.hero.secondaryCta}</span>
             </a>
           </div>
 
           {/* 3 Compact Verification Ticks */}
-          <ul className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2.5 border-t border-[#BAE6FD]/70 pt-5 text-xs font-bold leading-relaxed text-[#003B5C] sm:text-sm">
+          <ul className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-[#BAE6FD]/70 pt-3.5 text-xs font-bold leading-relaxed text-[#003B5C] sm:mt-6 sm:gap-x-5 sm:pt-4 lg:mt-7 lg:pt-5 sm:text-sm">
             {t.hero.ticks.map((tick) => (
               <li key={tick} className="inline-flex items-center gap-1.5">
                 <CheckCircle2 className="h-4 w-4 shrink-0 text-[#008DD2]" />
@@ -115,8 +115,8 @@ export function ComebackHero() {
           </ul>
         </div>
 
-        {/* Right Portrait Column with Subtle Sky-Blue Ghantaghar Line-Art Backdrop */}
-        <div className="animate-fade-up lg:col-span-6 xl:col-span-5">
+        {/* Portrait Column (First on mobile, Second on desktop) */}
+        <div className="order-1 animate-fade-up lg:order-2 lg:col-span-6 xl:col-span-5">
           <div className="relative mx-auto max-w-md lg:max-w-none">
             {/* Soft blue Ghantaghar Clock Tower line-art sketch blended behind portrait */}
             <div
@@ -134,7 +134,7 @@ export function ComebackHero() {
 
             {/* Portrait Card */}
             <div className="relative overflow-hidden rounded-2xl border border-[#BAE6FD] bg-white shadow-xl shadow-[#003B5C]/10">
-              <div className="relative aspect-[2/3] w-full overflow-hidden bg-white">
+              <div className="relative h-[300px] w-full overflow-hidden rounded-t-2xl bg-white sm:h-[360px] lg:h-[520px]">
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0 opacity-35 sm:hidden"
@@ -152,8 +152,8 @@ export function ComebackHero() {
                 />
               </div>
 
-              {/* Bottom Caption Card in Two-Tone Civic Blue (#008DD2 / #00AEEF) — cleanly below portrait so face & Namaste hands stay unobstructed */}
-              <div className="relative z-20 border-t-2 border-[#008DD2] bg-white/95 px-4 py-3.5 backdrop-blur-md">
+              {/* Bottom Caption Card in Two-Tone Civic Blue (#008DD2 / #00AEEF) */}
+              <div className="relative z-20 border-t-2 border-[#008DD2] bg-white/95 px-4 py-2.5 backdrop-blur-md sm:py-3.5">
                 <p className="text-xs font-extrabold uppercase tracking-[0.06em] text-[#003B5C] sm:text-sm">
                   {t.hero.captionName}
                 </p>
