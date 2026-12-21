@@ -113,14 +113,14 @@ export function ComebackHero() {
               </div>
 
               {/* Cropped Small Portrait on Mobile (Right), Full Portrait on Desktop (Top) */}
-              <div className="relative h-28 w-24 shrink-0 overflow-hidden rounded-xl bg-white sm:h-32 sm:w-28 lg:order-1 lg:h-[460px] lg:w-full lg:rounded-b-none lg:rounded-t-2xl">
+              <div className="relative h-28 w-24 shrink-0 overflow-hidden rounded-xl bg-slate-50 sm:h-32 sm:w-28 lg:order-1 lg:h-[460px] lg:w-full lg:rounded-b-none lg:rounded-t-2xl">
                 <Image
                   src="/images/vijay-sarawagi-portrait.jpg"
                   alt={t.hero.portraitCaption}
                   fill
                   priority
                   sizes="(max-width: 640px) 112px, (max-width: 1024px) 128px, 46vw"
-                  className="relative z-10 h-full w-full scale-125 object-cover object-[50%_15%] lg:scale-100 lg:object-top"
+                  className="relative z-10 h-full w-full scale-100 object-cover object-top"
                 />
               </div>
             </div>
