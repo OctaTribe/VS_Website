@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+:root {
+  --civic-primary: #008dd2;
+  --civic-primary-hover: #0073ab;
+  --civic-sky: #00aeef;
+  --civic-ice: #e6f7fe;
+  --civic-ocean: #003b5c;
+  --civic-body: #334155;
+  --civic-surface: #ffffff;
+  --civic-surface-cool: #f8fcff;
+  --civic-border: #bae6fd;
+
+  /* Compatibility aliases */
+  --bg-page: var(--civic-surface-cool);
+  --bg-card: var(--civic-surface);
+  --ink-navy: var(--civic-ocean);
+  --ink-body: var(--civic-body);
+}
+
+@theme inline {
+  --color-civic-primary: #008dd2;
+  --color-civic-hover: #0073ab;
+  --color-civic-sky: #00aeef;
+  --color-civic-ice: #e6f7fe;
+  --color-civic-ocean: #003b5c;
+  --color-civic-body: #334155;
+  --color-civic-cool: #f8fcff;
+  --color-civic-border: #bae6fd;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-jakarta), var(--font-devanagari), system-ui, -apple-system,
+    sans-serif;
+}
+
+body {
+  background-color: var(--civic-surface-cool);
+  color: var(--civic-body);
+  font-family: var(--font-jakarta), var(--font-devanagari), system-ui, -apple-system,
+    sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Generous line-height & Noto Sans Devanagari primary for Nepali & Bhojpuri */
+html[lang="ne"],
+html[lang="bho"],
+html[lang="ne"] body,
+html[lang="bho"] body {
+  font-family: var(--font-devanagari), var(--font-jakarta), system-ui, -apple-system,
+    sans-serif;
+  line-height: 1.72;
+}
+
+html[lang="ne"] h1,
+html[lang="ne"] h2,
+html[lang="ne"] h3,
+html[lang="ne"] h4,
+html[lang="bho"] h1,
+html[lang="bho"] h2,
+html[lang="bho"] h3,
+html[lang="bho"] h4 {
+  line-height: 1.38;
+}
+
+html[lang="ne"] p,
+html[lang="ne"] li,
+html[lang="bho"] p,
+html[lang="bho"] li {
+  line-height: 1.72;
+}
+
+main {
+  overflow-x: clip;
+}
+
+/* Subtle CSS entrance animations for 4G performance */
+@keyframes fadeUpSoft {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUpSoft 0.38s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-fade-up {
+    animation: none;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid #00aeef;
+  outline-offset: 2px;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

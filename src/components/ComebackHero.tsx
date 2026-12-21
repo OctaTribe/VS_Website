@@ -1,0 +1,173 @@
+"use client";
+
+import React from "react";
+import Image from "next/image";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { useLanguage } from "@/context/LanguageContext";
+
+function GhantagharSketchBackdrop() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 360 480"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className="pointer-events-none h-full w-full text-[#008DD2]/22"
+    >
+      {/* Subtle architectural line-art sketch of Birgunj Ghantaghar Clock Tower */}
+      <g stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round">
+        <line x1="180" y1="20" x2="180" y2="62" />
+        <circle cx="180" cy="40" r="4" />
+        <path d="M168 62C172 52 188 52 192 62" />
+        <path d="M148 92C148 70 162 62 180 62C198 62 212 70 212 92H148Z" />
+        <rect x="142" y="92" width="76" height="10" rx="1" />
+        <line x1="152" y1="102" x2="152" y2="128" />
+        <line x1="180" y1="102" x2="180" y2="128" />
+        <line x1="208" y1="102" x2="208" y2="128" />
+        <rect x="134" y="128" width="92" height="12" rx="1" />
+        <rect x="128" y="140" width="104" height="104" />
+        <rect x="136" y="148" width="88" height="88" strokeDasharray="3 3" opacity="0.65" />
+        <circle cx="180" cy="192" r="30" strokeWidth="1.6" />
+        <circle cx="180" cy="192" r="24" opacity="0.6" />
+        <line x1="180" y1="192" x2="180" y2="173" strokeWidth="1.8" />
+        <line x1="180" y1="192" x2="195" y2="198" strokeWidth="1.8" />
+        <circle cx="180" cy="192" r="2.2" fill="currentColor" />
+        <path d="M116 140L128 124L140 140" />
+        <path d="M220 140L232 124L244 140" />
+        <rect x="116" y="244" width="128" height="14" />
+        <rect x="124" y="258" width="112" height="122" />
+        <path d="M150 326V294C150 282 162 276 180 276C198 276 210 282 210 294V326H150Z" />
+        <line x1="180" y1="276" x2="180" y2="326" opacity="0.5" />
+        <rect x="110" y="380" width="140" height="18" />
+        <rect x="92" y="398" width="176" height="22" />
+        <path d="M40 432H320" strokeWidth="1.5" />
+        <path d="M20 452H340" opacity="0.5" strokeDasharray="6 6" />
+        <path d="M28 340H116" opacity="0.35" />
+        <path d="M244 340H332" opacity="0.35" />
+        <path d="M52 290H112" opacity="0.25" />
+        <path d="M248 290H308" opacity="0.25" />
+      </g>
+    </svg>
+  );
+}
+
+export function ComebackHero() {
+  const { t } = useLanguage();
+
+  return (
+    <section
+      id="home"
+      className="relative overflow-hidden border-b border-[#BAE6FD] bg-white pb-16 pt-10 sm:pb-24 sm:pt-14 lg:pb-28 lg:pt-16"
+    >
+      {/* Subtle sky-blue ambient gradient accent in background */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[#E6F7FE]/80 blur-3xl"
+      />
+
+      <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
+        {/* Left Copy Column */}
+        <div className="animate-fade-up lg:col-span-6 xl:col-span-7">
+          {/* Bold Two-Tone Civic Blue Headline scaled to fill the hero column cleanly */}
+          <h1 className="text-[3.5rem] font-extrabold uppercase leading-[1.08] tracking-tight sm:text-[5.25rem] lg:text-[6.25rem] xl:text-[7.25rem]">
+            <span className="block text-[#003B5C]">{t.hero.headlineTop}</span>
+            <span className="block bg-gradient-to-r from-[#008DD2] to-[#00AEEF] bg-clip-text pb-1.5 text-transparent">
+              {t.hero.headlineAccent}
+            </span>
+          </h1>
+
+          {/* Sub-headline */}
+          <p className="mt-6 text-lg font-bold leading-snug text-[#003B5C] sm:text-2xl">
+            {t.hero.subheadline}
+          </p>
+
+          {/* Grounded Supporting Paragraph */}
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#334155] sm:text-lg">
+            {t.hero.subline}
+          </p>
+
+          {/* Dual Campaign CTAs */}
+          <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <a
+              href="#ward-explorer"
+              className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-xl bg-[#008DD2] px-6 py-3 text-sm font-bold leading-relaxed text-white shadow-md shadow-[#008DD2]/25 transition-colors hover:bg-[#0073AB] sm:text-base"
+            >
+              <span>{t.hero.primaryCta}</span>
+              <ArrowRight className="h-4 w-4 shrink-0" />
+            </a>
+
+            <a
+              href="#report-card"
+              className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-xl border-2 border-[#008DD2] bg-white px-6 py-3 text-sm font-bold leading-relaxed text-[#003B5C] transition-colors hover:bg-[#E6F7FE] sm:text-base"
+            >
+              <span>{t.hero.secondaryCta}</span>
+            </a>
+          </div>
+
+          {/* 3 Compact Verification Ticks */}
+          <ul className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2.5 border-t border-[#BAE6FD]/70 pt-5 text-xs font-bold leading-relaxed text-[#003B5C] sm:text-sm">
+            {t.hero.ticks.map((tick) => (
+              <li key={tick} className="inline-flex items-center gap-1.5">
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#008DD2]" />
+                <span>{tick}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Right Portrait Column with Subtle Sky-Blue Ghantaghar Line-Art Backdrop */}
+        <div className="animate-fade-up lg:col-span-6 xl:col-span-5">
+          <div className="relative mx-auto max-w-md lg:max-w-none">
+            {/* Soft blue Ghantaghar Clock Tower line-art sketch blended behind portrait */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-6 -top-8 hidden h-[108%] w-[92%] select-none opacity-85 sm:block"
+            >
+              <GhantagharSketchBackdrop />
+            </div>
+
+            {/* Subtle sky border offset frame */}
+            <div
+              aria-hidden="true"
+              className="absolute -bottom-3 -left-3 hidden h-full w-full rounded-2xl border-2 border-[#BAE6FD] sm:block"
+            />
+
+            {/* Portrait Card */}
+            <div className="relative overflow-hidden rounded-2xl border border-[#BAE6FD] bg-white shadow-xl shadow-[#003B5C]/10">
+              <div className="relative aspect-[2/3] w-full overflow-hidden bg-white">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 opacity-35 sm:hidden"
+                >
+                  <GhantagharSketchBackdrop />
+                </div>
+
+                <Image
+                  src="/images/vijay-sarawagi-portrait.jpg"
+                  alt={t.hero.portraitCaption}
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 92vw, 42vw"
+                  className="relative z-10 object-cover object-top"
+                />
+              </div>
+
+              {/* Bottom Caption Card in Two-Tone Civic Blue (#008DD2 / #00AEEF) — cleanly below portrait so face & Namaste hands stay unobstructed */}
+              <div className="relative z-20 border-t-2 border-[#008DD2] bg-white/95 px-4 py-3.5 backdrop-blur-md">
+                <p className="text-xs font-extrabold uppercase tracking-[0.06em] text-[#003B5C] sm:text-sm">
+                  {t.hero.captionName}
+                </p>
+                <div className="mt-1 flex items-center gap-2">
+                  <span className="h-2 w-2 shrink-0 rounded-full bg-[#00AEEF]" />
+                  <p className="text-[11px] font-semibold leading-relaxed text-[#334155] sm:text-xs">
+                    {t.hero.captionRole}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
